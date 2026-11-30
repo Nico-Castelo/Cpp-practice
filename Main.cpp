@@ -76,41 +76,14 @@ void TestDashCharges()
 
 int main()
 {
-    TestDashCharges();
+    const Vec2 EnemyPosition = {2.0f, 1.0f};
+    const Vec2 EnemyForward = {1.0f, 0.0f};
+    const float MinDot = 0.71f;
 
-    std::shared_ptr<Player> PlayerCharacter = std::make_shared<Player>();
-    
-    Enemy Grunt;
-    Grunt.Target = PlayerCharacter;
-    
-    Grunt.Attack();
-    PlayerCharacter.reset();
-    Grunt.Attack();
-    
-    float PositionY = 0.0f;
-    float VelocityY = 0.0f;
-    
-    float Gravity = 1000.0f;
-    float JumpSpeed = 500.0f;
-    float GroundY = 0.0f;
-    float DeltaTime = 0.1f;
-    
-    bool bJumpPressed = false;
-
-    for (int i = 1; i <= 15; ++i)
-    {
-        bJumpPressed = (i == 1);
-        
-        TryJump(VelocityY, bJumpPressed, PositionY, GroundY, JumpSpeed);
-        
-        VelocityY = ApplyGravity(VelocityY, Gravity, DeltaTime);
-            
-        PositionY = Move(PositionY, VelocityY, DeltaTime);
-        
-        ClampToGround(PositionY, VelocityY, GroundY);
-            
-        PrintFrame(PositionY, VelocityY, i);
-    }
+    std::cout << std::boolalpha;
+    std::cout << IsInViewCone(EnemyPosition, EnemyForward, {5.0f, 1.0f}, MinDot) << "\n";   // expected true: straight ahead
+    std::cout << IsInViewCone(EnemyPosition, EnemyForward, {5.0f, 5.0f}, MinDot) << "\n";   // expected false: ahead, but outside the cone
+    std::cout << IsInViewCone(EnemyPosition, EnemyForward, {0.0f, 1.0f}, MinDot) << "\n";   // expected false: behind
     
     return 0;
 }

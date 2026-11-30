@@ -120,6 +120,13 @@ bool IsOnSight(Vec2 enemyPos, Vec2 playerPos, float detectionRadius)
     return DistSquared(enemyPos, playerPos) < detectionRadius * detectionRadius;
 }
 
+bool IsInViewCone(Vec2 EnemyPosition, Vec2 EnemyForward, Vec2 PlayerPosition, float MinDot)
+{
+    const Vec2 DirectionToPlayer = Normalize(GetVector(EnemyPosition, PlayerPosition));
+
+    return Dot(DirectionToPlayer, EnemyForward) >= MinDot;
+}
+
 // 1D
 
 float Accelerate(float velocity, float direction, float acceleration, float maxSpeed, float deltaTime)
@@ -228,3 +235,7 @@ void ClampToGround(float& positionY, float& velocityY, float groundY)
     }
 }
 
+float Dot(Vec2 A, Vec2 B)
+{
+    return A.x * B.x + A.y * B.y;
+}
