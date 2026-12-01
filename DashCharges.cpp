@@ -1,36 +1,40 @@
 #include "DashCharges.h"
 
-DashCharges::DashCharges(int InMaxCharges, float InFullRefillDelay)
+#include <algorithm>
+
+DashCharges::DashCharges(int InMaxCharges, float InSecondsPerCharge)
     : MaxCharges(InMaxCharges)
     , Charges(InMaxCharges)
-    , FullRefillDelay(InFullRefillDelay)
+    , SecondsPerCharge(InSecondsPerCharge)
 {
 }
 
 bool DashCharges::TryUse(float CurrentTime)
 {
-    RefillIfReady(CurrentTime);
+    UpdateCharges(CurrentTime);
     
     if (Charges <= 0) return false;
     
+    if (Charges >= MaxCharges)
+    {
+        RechargeStartTime = CurrentTime;
+    }
+    
     --Charges;
-    LastUseTime = CurrentTime;
+    
     return true;
 }
 
 int DashCharges::GetCharges(float CurrentTime) const
 {
-    if (IsRefillReady(CurrentTime))
-    {
-        return MaxCharges;
-    }
-    
-    return Charges;
+    const float TimeRecharging = CurrentTime - RechargeStartTime;               // 3.5 - 1 = 2.5
+    const int ChargesBack = static_cast<int>(TimeRecharging / SecondsPerCharge); // 2.5 / 2 = 1.25 → 1
+    return std::min(Charges + ChargesBack, MaxCharges);                          // min(0 + 1, 2) = 1
 }
 
-bool DashCharges::IsRefillReady(float CurrentTime) const
+bool DashCharges::IsNextChargeReady(float CurrentTime) const
 {
-    return CurrentTime >= LastUseTime + FullRefillDelay;
+    return CurrentTime >= RechargeStartTime + SecondsPerCharge;
 }
 
 void DashCharges::Refill()
@@ -38,11 +42,12 @@ void DashCharges::Refill()
     Charges = MaxCharges;
 }
 
-void DashCharges::RefillIfReady(float CurrentTime)
+void DashCharges::UpdateCharges(float CurrentTime)
 {
-    if (IsRefillReady(CurrentTime))
+    while (IsNextChargeReady(CurrentTime) && Charges < MaxCharges)
     {
-        Refill();
+        Charges += 1;
+        RechargeStartTime += SecondsPerCharge;
     }
 }
 
