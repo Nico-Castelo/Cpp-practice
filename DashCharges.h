@@ -12,14 +12,16 @@ public:
     bool TryUse(float CurrentTime);
     
     // GetCharges return Charges
-    int GetCharges(float CurrentTime);
+    int GetCharges(float CurrentTime) const;
+    
+    bool IsRefillReady(float CurrentTime) const;
     
     // Refill sets charges to maxCharges
     void Refill();
+
+private:
     
     void RefillIfReady(float CurrentTime);
-    
-private:
     
     // Max Charges
     int MaxCharges;

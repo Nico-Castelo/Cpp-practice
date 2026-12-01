@@ -18,10 +18,19 @@ bool DashCharges::TryUse(float CurrentTime)
     return true;
 }
 
-int DashCharges::GetCharges(float CurrentTime)
+int DashCharges::GetCharges(float CurrentTime) const
 {
-    RefillIfReady(CurrentTime);
+    if (IsRefillReady(CurrentTime))
+    {
+        return MaxCharges;
+    }
+    
     return Charges;
+}
+
+bool DashCharges::IsRefillReady(float CurrentTime) const
+{
+    return CurrentTime >= LastUseTime + FullRefillDelay;
 }
 
 void DashCharges::Refill()
@@ -31,9 +40,7 @@ void DashCharges::Refill()
 
 void DashCharges::RefillIfReady(float CurrentTime)
 {
-    float RefillTime = LastUseTime + FullRefillDelay;
-    
-    if (CurrentTime >= RefillTime)
+    if (IsRefillReady(CurrentTime))
     {
         Refill();
     }

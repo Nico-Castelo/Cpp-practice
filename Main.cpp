@@ -76,14 +76,7 @@ void TestDashCharges()
 
 int main()
 {
-    const Vec2 EnemyPosition = {2.0f, 1.0f};
-    const Vec2 EnemyForward = {1.0f, 0.0f};
-    const float MinDot = 0.71f;
-
-    std::cout << std::boolalpha;
-    std::cout << IsInViewCone(EnemyPosition, EnemyForward, {5.0f, 1.0f}, MinDot) << "\n";   // expected true: straight ahead
-    std::cout << IsInViewCone(EnemyPosition, EnemyForward, {5.0f, 5.0f}, MinDot) << "\n";   // expected false: ahead, but outside the cone
-    std::cout << IsInViewCone(EnemyPosition, EnemyForward, {0.0f, 1.0f}, MinDot) << "\n";   // expected false: behind
+    TestDashCharges();
     
     return 0;
 }
