@@ -134,6 +134,13 @@ bool CanBlock(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition
     return IsInViewCone(DefenderPosition, DefenderForward, AttackerPosition, BlockMinDot);
 }
 
+bool IsOnRightSide(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition)
+{
+    const Vec2 DirectionToTarget = GetVector(ViewerPosition, TargetPosition);
+    
+    return Cross(ViewerForward, DirectionToTarget) > 0.0f;
+}
+
 // 1D
 
 float Accelerate(float velocity, float direction, float acceleration, float maxSpeed, float deltaTime)
@@ -245,4 +252,9 @@ void ClampToGround(float& positionY, float& velocityY, float groundY)
 float Dot(Vec2 A, Vec2 B)
 {
     return A.x * B.x + A.y * B.y;
+}
+
+float Cross(Vec2 A, Vec2 B)
+{
+    return A.x * B.y - A.y * B.x;
 }

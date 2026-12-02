@@ -21,15 +21,18 @@ float Length(Vec2 a);
 Vec2 Normalize(Vec2 a);
 Vec2 ClampLength(Vec2 v, float maxLength);
 float Dot(Vec2 A, Vec2 B);
+float Cross(Vec2 A, Vec2 B);
 
 // ---------- Herramientas ----------
 float Dist(Vec2 a, Vec2 b);
 float DistSquared(Vec2 a, Vec2 b);
 Vec2 MoveTowards(Vec2 current, Vec2 target, float speed, float deltaTime);
+
 // ---------- Mecánicas ----------
 bool IsOnSight(Vec2 enemyPos, Vec2 playerPos, float detectionRadius);
 bool IsInViewCone(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition, float MinDot);
 bool CanBlock(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition);
+bool IsOnRightSide(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition);
 
 // ---------- Interpolación ----------
 float Lerp(float a, float b, float t);

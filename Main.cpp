@@ -90,9 +90,24 @@ void TestCanBlock()
     std::cout << "5. Attacker (1, 5)  = " << CanBlock(DefenderPosition, DefenderForward, {1.0f, 5.0f}) << " (expected false: dot 0.196, just outside)\n";
 }
 
+void TestIsOnRightSide()
+{
+    const Vec2 ViewerPosition = {0.0f, 0.0f};
+    const Vec2 LookingAlongX = {1.0f, 0.0f};
+    const Vec2 LookingAlongY = {0.0f, 1.0f};
+
+    std::cout << std::boolalpha;
+    std::cout << "1. Looking +X, target (0, 4)   = " << IsOnRightSide(ViewerPosition, LookingAlongX, {0.0f, 4.0f}) << " (expected true: right)\n";
+    std::cout << "2. Looking +X, target (0, -4)  = " << IsOnRightSide(ViewerPosition, LookingAlongX, {0.0f, -4.0f}) << " (expected false: left)\n";
+    std::cout << "3. Looking +X, target (3, 2)   = " << IsOnRightSide(ViewerPosition, LookingAlongX, {3.0f, 2.0f}) << " (expected true: ahead and to the right)\n";
+    std::cout << "4. Looking +X, target (-3, -1) = " << IsOnRightSide(ViewerPosition, LookingAlongX, {-3.0f, -1.0f}) << " (expected false: behind and to the left)\n";
+    std::cout << "5. Looking +Y, target (-2, 0)  = " << IsOnRightSide(ViewerPosition, LookingAlongY, {-2.0f, 0.0f}) << " (expected true: right)\n";
+    std::cout << "6. Looking +Y, target (2, 0)   = " << IsOnRightSide(ViewerPosition, LookingAlongY, {2.0f, 0.0f}) << " (expected false: left)\n";
+}
+
 int main()
 {
-    TestCanBlock();
+    TestIsOnRightSide();
     
     return 0;
 }
