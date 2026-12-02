@@ -120,11 +120,11 @@ bool IsOnSight(Vec2 enemyPos, Vec2 playerPos, float detectionRadius)
     return DistSquared(enemyPos, playerPos) < detectionRadius * detectionRadius;
 }
 
-bool IsInViewCone(Vec2 EnemyPosition, Vec2 EnemyForward, Vec2 PlayerPosition, float MinDot)
+bool IsInViewCone(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition, float MinDot)
 {
-    const Vec2 DirectionToPlayer = Normalize(GetVector(EnemyPosition, PlayerPosition));
+    const Vec2 DirectionToTarget = Normalize(GetVector(ViewerPosition, TargetPosition));
 
-    return Dot(DirectionToPlayer, EnemyForward) >= MinDot;
+    return Dot(DirectionToTarget, ViewerForward) >= MinDot;
 }
 
 bool CanBlock(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition)
