@@ -25,6 +25,17 @@ struct Enemy
        }
     }
 };
+const char* ToString(EHitDirection Direction)
+{
+    switch (Direction)
+    {
+    case EHitDirection::Front: return "Front";
+    case EHitDirection::Back: return "Back";
+    case EHitDirection::Left: return "Left";
+    case EHitDirection::Right: return "Right";
+    default: return "Unknown";
+    }
+}
 
 float ApplyGravity(float Velocity, float Gravity, float DeltaTime)
 {
@@ -105,9 +116,23 @@ void TestIsOnRightSide()
     std::cout << "6. Looking +Y, target (2, 0)   = " << IsOnRightSide(ViewerPosition, LookingAlongY, {2.0f, 0.0f}) << " (expected false: left)\n";
 }
 
+void TestGetHitDirection()
+{
+    const Vec2 DefenderPosition = {0.0f, 0.0f};
+    const Vec2 DefenderForward = {1.0f, 0.0f};
+
+    std::cout << "1. Attacker (3, 0)   = " << ToString(GetHitDirection(DefenderPosition, DefenderForward, {3.0f, 0.0f})) << " (expected Front)\n";
+    std::cout << "2. Attacker (-2, 0)  = " << ToString(GetHitDirection(DefenderPosition, DefenderForward, {-2.0f, 0.0f})) << " (expected Back)\n";
+    std::cout << "3. Attacker (0, 4)   = " << ToString(GetHitDirection(DefenderPosition, DefenderForward, {0.0f, 4.0f})) << " (expected Right)\n";
+    std::cout << "4. Attacker (0, -4)  = " << ToString(GetHitDirection(DefenderPosition, DefenderForward, {0.0f, -4.0f})) << " (expected Left)\n";
+    std::cout << "5. Attacker (3, 1)   = " << ToString(GetHitDirection(DefenderPosition, DefenderForward, {3.0f, 1.0f})) << " (expected Front: dot 0.95)\n";
+    std::cout << "6. Attacker (1, 3)   = " << ToString(GetHitDirection(DefenderPosition, DefenderForward, {1.0f, 3.0f})) << " (expected Right: dot 0.32)\n";
+    std::cout << "7. Attacker (-1, -3) = " << ToString(GetHitDirection(DefenderPosition, DefenderForward, {-1.0f, -3.0f})) << " (expected Left: dot -0.32)\n";
+}
+
 int main()
 {
-    TestIsOnRightSide();
+    TestGetHitDirection();
     
     return 0;
 }

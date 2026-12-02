@@ -6,6 +6,14 @@ struct Vec2
     float y;
 };
 
+enum class EHitDirection
+{
+    Front,
+    Back,
+    Left,
+    Right
+};
+
 // ---------- Operadores ----------
 Vec2 operator+(Vec2 a, Vec2 b);
 Vec2 operator-(Vec2 a, Vec2 b);
@@ -27,6 +35,7 @@ float Cross(Vec2 A, Vec2 B);
 float Dist(Vec2 a, Vec2 b);
 float DistSquared(Vec2 a, Vec2 b);
 Vec2 MoveTowards(Vec2 current, Vec2 target, float speed, float deltaTime);
+EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition);
 
 // ---------- Mecánicas ----------
 bool IsOnSight(Vec2 enemyPos, Vec2 playerPos, float detectionRadius);

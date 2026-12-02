@@ -113,6 +113,20 @@ Vec2 MoveTowards(Vec2 current, Vec2 target, float speed, float deltaTime)
     return current + vector * scale;
 }
 
+EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition)
+{
+    constexpr float FrontBackMinDot = 0.71f;
+    
+    const Vec2 DirectionToAttacker = Normalize(GetVector(DefenderPosition, AttackerPosition));
+    
+    const float DotProduct = Dot(DirectionToAttacker, DefenderForward);
+    
+    if (DotProduct >= FrontBackMinDot) return EHitDirection::Front;
+    if (DotProduct <= -FrontBackMinDot) return EHitDirection::Back;
+    
+    return IsOnRightSide(DefenderPosition, DefenderForward, AttackerPosition) ? EHitDirection::Right : EHitDirection::Left;
+}
+
 // ---------- Mecánicas ----------
 
 bool IsOnSight(Vec2 enemyPos, Vec2 playerPos, float detectionRadius)
