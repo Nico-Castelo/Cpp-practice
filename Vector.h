@@ -26,10 +26,10 @@ float Dot(Vec2 A, Vec2 B);
 float Dist(Vec2 a, Vec2 b);
 float DistSquared(Vec2 a, Vec2 b);
 Vec2 MoveTowards(Vec2 current, Vec2 target, float speed, float deltaTime);
-
 // ---------- Mecánicas ----------
 bool IsOnSight(Vec2 enemyPos, Vec2 playerPos, float detectionRadius);
 bool IsInViewCone(Vec2 EnemyPosition, Vec2 EnemyForward, Vec2 PlayerPosition, float MinDot);
+bool CanBlock(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition);
 
 // ---------- Interpolación ----------
 float Lerp(float a, float b, float t);

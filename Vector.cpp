@@ -127,6 +127,13 @@ bool IsInViewCone(Vec2 EnemyPosition, Vec2 EnemyForward, Vec2 PlayerPosition, fl
     return Dot(DirectionToPlayer, EnemyForward) >= MinDot;
 }
 
+bool CanBlock(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition)
+{
+    constexpr float BlockMinDot = 0.2f;
+    
+    return IsInViewCone(DefenderPosition, DefenderForward, AttackerPosition, BlockMinDot);
+}
+
 // 1D
 
 float Accelerate(float velocity, float direction, float acceleration, float maxSpeed, float deltaTime)

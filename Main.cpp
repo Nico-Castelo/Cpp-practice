@@ -77,9 +77,22 @@ void TestDashCharges()
     std::cout << "13. GetCharges(22)   = " << Dash.GetCharges(22.0f) << "    (expected 2)\n";
 }
 
+void TestCanBlock()
+{
+    const Vec2 DefenderPosition = {0.0f, 0.0f};
+    const Vec2 DefenderForward = {1.0f, 0.0f};
+
+    std::cout << std::boolalpha;
+    std::cout << "1. Attacker (3, 0)  = " << CanBlock(DefenderPosition, DefenderForward, {3.0f, 0.0f}) << " (expected true: straight ahead)\n";
+    std::cout << "2. Attacker (-2, 0) = " << CanBlock(DefenderPosition, DefenderForward, {-2.0f, 0.0f}) << " (expected false: behind)\n";
+    std::cout << "3. Attacker (0, 4)  = " << CanBlock(DefenderPosition, DefenderForward, {0.0f, 4.0f}) << " (expected false: exactly to the side)\n";
+    std::cout << "4. Attacker (1, 4)  = " << CanBlock(DefenderPosition, DefenderForward, {1.0f, 4.0f}) << " (expected true: dot 0.24, just inside)\n";
+    std::cout << "5. Attacker (1, 5)  = " << CanBlock(DefenderPosition, DefenderForward, {1.0f, 5.0f}) << " (expected false: dot 0.196, just outside)\n";
+}
+
 int main()
 {
-    TestDashCharges();
+    TestCanBlock();
     
     return 0;
 }
