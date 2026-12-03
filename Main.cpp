@@ -1,5 +1,8 @@
 #include <iostream>
 #include <memory>
+#include <vector>
+#include <limits>
+
 #include "Vector.h"
 #include "DashCharges.h"
 
@@ -130,9 +133,50 @@ void TestGetHitDirection()
     std::cout << "7. Attacker (-1, -3) = " << ToString(GetHitDirection(DefenderPosition, DefenderForward, {-1.0f, -3.0f})) << " (expected Left: dot -0.32)\n";
 }
 
+struct Target
+{
+    Vec2 Position;
+    bool bIsAlive;
+};
+
+int FindClosestAliveTarget(Vec2 PlayerPosition, const std::vector<Target>& Targets)
+{
+    int ClosestIndex = -1;
+    float ClosestDistanceSquared = std::numeric_limits<float>::max();
+
+    for (int i = 0; i < static_cast<int>(Targets.size()); ++i)
+    {
+        if (!Targets[i].bIsAlive) continue;
+
+        const float DistanceSquared = DistSquared(PlayerPosition, Targets[i].Position);
+        if (DistanceSquared < ClosestDistanceSquared)
+        {
+            ClosestDistanceSquared = DistanceSquared;
+            ClosestIndex = i;
+        }
+    }
+
+    return ClosestIndex;
+}
+
+void TestFindClosestAliveTarget()
+{
+    const Vec2 PlayerPosition = {0.0f, 0.0f};
+
+    const std::vector<Target> Empty;
+    const std::vector<Target> AllDead = {{{1.0f, 0.0f}, false}, {{2.0f, 0.0f}, false}};
+    const std::vector<Target> OneAlive = {{{5.0f, 0.0f}, false}, {{3.0f, 4.0f}, true}};
+    const std::vector<Target> ClosestIsDead = {{{1.0f, 0.0f}, false}, {{6.0f, 0.0f}, true}, {{0.0f, 4.0f}, true}};
+
+    std::cout << "1. Empty list        = " << FindClosestAliveTarget(PlayerPosition, Empty) << " (expected -1)\n";
+    std::cout << "2. All dead          = " << FindClosestAliveTarget(PlayerPosition, AllDead) << " (expected -1)\n";
+    std::cout << "3. One alive         = " << FindClosestAliveTarget(PlayerPosition, OneAlive) << " (expected 1)\n";
+    std::cout << "4. Closest is dead   = " << FindClosestAliveTarget(PlayerPosition, ClosestIsDead) << " (expected 2: distance 4, not the dead one at 1)\n";
+}
+
 int main()
 {
-    TestGetHitDirection();
+    TestFindClosestAliveTarget();
     
     return 0;
 }
