@@ -1,6 +1,7 @@
 #include "Vector.h"
 #include <cmath>
 #include <algorithm>
+#include <numbers>
 
 // ---------- Operadores ----------
 
@@ -55,16 +56,16 @@ float Length(Vec2 a)
 }
 
 // Deja la flecha midiendo 1, apuntando igual
-Vec2 Normalize(Vec2 a)
+Vec2 Normalize(Vec2 A)
 {
-    float length = Length(a);
+    const float SquaredLength = LengthSquared(A);
 
-    if (length == 0.0f) return GetZeroVector();
+    if (SquaredLength < SmallNumber) return GetZeroVector();
 
     // Una división y dos multiplicaciones en vez de dos divisiones
-    float invLength = 1.0f / length;
+    const float InvLength = 1.0f / std::sqrt(SquaredLength);
 
-    return a * invLength;
+    return A * InvLength;
 }
 
 // Si la flecha mide más que maxLength, la recorta a maxLength apuntando igual
@@ -93,6 +94,11 @@ float Dist(Vec2 a, Vec2 b)
 float DistSquared(Vec2 a, Vec2 b)
 {
     return LengthSquared(GetVector(a, b));
+}
+
+float RadiansToDegrees(float Radians)
+{
+    return Radians * 180.0f / std::numbers::pi_v<float>;
 }
 
 // Acerca current a target un paso de speed * deltaTime, sin pasarse
@@ -271,4 +277,12 @@ float Dot(Vec2 A, Vec2 B)
 float Cross(Vec2 A, Vec2 B)
 {
     return A.x * B.y - A.y * B.x;
+}
+
+float GetLookAtYaw(Vec2 Origin, Vec2 Target)
+{
+    const Vec2 Direction = GetVector(Origin, Target);
+    const float YawRadians = std::atan2(Direction.y, Direction.x);
+
+    return RadiansToDegrees(YawRadians);
 }

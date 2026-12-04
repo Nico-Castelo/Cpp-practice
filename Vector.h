@@ -6,6 +6,8 @@ struct Vec2
     float y;
 };
 
+constexpr float SmallNumber = 1.e-8f;
+
 enum class EHitDirection
 {
     Front,
@@ -26,14 +28,16 @@ Vec2 GetVector(Vec2 a, Vec2 b);
 Vec2 GetZeroVector();
 float LengthSquared(Vec2 a);
 float Length(Vec2 a);
-Vec2 Normalize(Vec2 a);
+Vec2 Normalize(Vec2 A);
 Vec2 ClampLength(Vec2 v, float maxLength);
 float Dot(Vec2 A, Vec2 B);
 float Cross(Vec2 A, Vec2 B);
+float GetLookAtYaw(Vec2 Origin, Vec2 Target);
 
 // ---------- Herramientas ----------
 float Dist(Vec2 a, Vec2 b);
 float DistSquared(Vec2 a, Vec2 b);
+float RadiansToDegrees(float Radians);
 Vec2 MoveTowards(Vec2 current, Vec2 target, float speed, float deltaTime);
 EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition);
 

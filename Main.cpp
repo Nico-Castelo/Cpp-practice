@@ -174,9 +174,20 @@ void TestFindClosestAliveTarget()
     std::cout << "4. Closest is dead   = " << FindClosestAliveTarget(PlayerPosition, ClosestIsDead) << " (expected 2: distance 4, not the dead one at 1)\n";
 }
 
+void TestGetLookAtYaw()
+{
+    const Vec2 Origin = {2.0f, 2.0f};
+
+    std::cout << "1. Target (2, 5)   = " << GetLookAtYaw(Origin, {2.0f, 5.0f}) << " (expected 90: right)\n";
+    std::cout << "2. Target (-1, 2)  = " << GetLookAtYaw(Origin, {-1.0f, 2.0f}) << " (expected 180: behind)\n";
+    std::cout << "3. Target (5, 5)   = " << GetLookAtYaw(Origin, {5.0f, 5.0f}) << " (expected 45: ahead and to the right)\n";
+    std::cout << "4. Target (2, -1)  = " << GetLookAtYaw(Origin, {2.0f, -1.0f}) << " (expected -90: left)\n";
+    std::cout << "5. Target (2, 2)   = " << GetLookAtYaw(Origin, {2.0f, 2.0f}) << " (expected 0: same point, no real direction)\n";
+}
+
 int main()
 {
-    TestFindClosestAliveTarget();
+    TestGetLookAtYaw();
     
     return 0;
 }
