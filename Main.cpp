@@ -185,9 +185,18 @@ void TestGetLookAtYaw()
     std::cout << "5. Target (2, 2)   = " << GetLookAtYaw(Origin, {2.0f, 2.0f}) << " (expected 0: same point, no real direction)\n";
 }
 
+void TestGetYawDelta()
+{
+    std::cout << "1. 10 -> 60     = " << GetYawDelta(10.0f, 60.0f) << " (expected 50: right)\n";
+    std::cout << "2. 170 -> -170  = " << GetYawDelta(170.0f, -170.0f) << " (expected 20: right, across the back)\n";
+    std::cout << "3. -170 -> 170  = " << GetYawDelta(-170.0f, 170.0f) << " (expected -20: left, across the back)\n";
+    std::cout << "4. 90 -> 90     = " << GetYawDelta(90.0f, 90.0f) << " (expected 0)\n";
+    std::cout << "5. -90 -> 135   = " << GetYawDelta(-90.0f, 135.0f) << " (expected -135: left is shorter than 225 right)\n";
+}
+
 int main()
 {
-    TestGetLookAtYaw();
+    TestGetYawDelta();
     
     return 0;
 }

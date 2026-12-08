@@ -281,8 +281,25 @@ float Cross(Vec2 A, Vec2 B)
 
 float GetLookAtYaw(Vec2 Origin, Vec2 Target)
 {
-    const Vec2 Direction = GetVector(Origin, Target);
+    Vec2 Direction = GetVector(Origin, Target);
+    
     const float YawRadians = std::atan2(Direction.y, Direction.x);
 
     return RadiansToDegrees(YawRadians);
+}
+
+float GetYawDelta(float CurrentYaw, float TargetYaw)
+{
+    float DeltaYaw = TargetYaw - CurrentYaw;
+    
+    if (DeltaYaw > 180.0f)
+    {
+        DeltaYaw -= 360.0f;
+    } 
+    else if (DeltaYaw < -180.0f)
+    {
+        DeltaYaw += 360.0f;
+    }
+
+    return DeltaYaw;
 }
