@@ -303,3 +303,19 @@ float GetYawDelta(float CurrentYaw, float TargetYaw)
 
     return DeltaYaw;
 }
+
+float RotateTowards(float CurrentYaw, float TargetYaw, float Speed, float DeltaTime)
+{
+    const float MaxStepPerFrame = Speed * DeltaTime;
+    
+    const float DeltaYaw = GetYawDelta(CurrentYaw, TargetYaw);
+    
+    if (std::abs(DeltaYaw) <= MaxStepPerFrame)
+    {
+        return TargetYaw;
+    }
+    
+    const float Step = DeltaYaw > 0.0f ? MaxStepPerFrame : -MaxStepPerFrame;
+
+    return CurrentYaw + Step;
+}

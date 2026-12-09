@@ -194,9 +194,21 @@ void TestGetYawDelta()
     std::cout << "5. -90 -> 135   = " << GetYawDelta(-90.0f, 135.0f) << " (expected -135: left is shorter than 225 right)\n";
 }
 
+void TestRotateTowards()
+{
+    const float Speed = 90.0f;
+    const float DeltaTime = 0.1f;
+
+    std::cout << "1. 10 -> 60     = " << RotateTowards(10.0f, 60.0f, Speed, DeltaTime) << " (expected 19: one step right)\n";
+    std::cout << "2. 55 -> 60     = " << RotateTowards(55.0f, 60.0f, Speed, DeltaTime) << " (expected 60: lands on the target)\n";
+    std::cout << "3. 60 -> 10     = " << RotateTowards(60.0f, 10.0f, Speed, DeltaTime) << " (expected 51: one step left)\n";
+    std::cout << "4. 175 -> -175  = " << RotateTowards(175.0f, -175.0f, Speed, DeltaTime) << " (expected 184: same direction as -176)\n";
+    std::cout << "5. 184 -> -175  = " << RotateTowards(184.0f, -175.0f, Speed, DeltaTime) << " (expected -175: next frame lands on the target)\n";
+}
+
 int main()
 {
-    TestGetYawDelta();
+    TestRotateTowards();
     
     return 0;
 }

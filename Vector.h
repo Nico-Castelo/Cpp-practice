@@ -34,6 +34,7 @@ float Dot(Vec2 A, Vec2 B);
 float Cross(Vec2 A, Vec2 B);
 float GetLookAtYaw(Vec2 Origin, Vec2 Target);
 float GetYawDelta(float CurrentYaw, float TargetYaw);
+float RotateTowards(float CurrentYaw, float TargetYaw, float Speed, float DeltaTime);
 
 // ---------- Herramientas ----------
 float Dist(Vec2 a, Vec2 b);
