@@ -292,16 +292,9 @@ float GetYawDelta(float CurrentYaw, float TargetYaw)
 {
     float DeltaYaw = TargetYaw - CurrentYaw;
     
-    if (DeltaYaw > 180.0f)
-    {
-        DeltaYaw -= 360.0f;
-    } 
-    else if (DeltaYaw < -180.0f)
-    {
-        DeltaYaw += 360.0f;
-    }
-
-    return DeltaYaw;
+    float NormalizedYaw = NormalizeYaw(DeltaYaw);
+    
+    return NormalizedYaw;
 }
 
 float RotateTowards(float CurrentYaw, float TargetYaw, float Speed, float DeltaTime)
@@ -317,5 +310,19 @@ float RotateTowards(float CurrentYaw, float TargetYaw, float Speed, float DeltaT
     
     const float Step = DeltaYaw > 0.0f ? MaxStepPerFrame : -MaxStepPerFrame;
 
-    return CurrentYaw + Step;
+    return NormalizeYaw(CurrentYaw + Step);
+}
+
+float NormalizeYaw(float Yaw)
+{
+    if (Yaw > 180.0f)
+    {
+        Yaw -= 360.0f;
+    } 
+    else if (Yaw < -180.0f)
+    {
+        Yaw += 360.0f;
+    }
+    
+    return Yaw;
 }
