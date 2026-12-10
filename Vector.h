@@ -41,6 +41,8 @@ float NormalizeYaw(float Yaw);
 float Dist(Vec2 a, Vec2 b);
 float DistSquared(Vec2 a, Vec2 b);
 float RadiansToDegrees(float Radians);
+float DegreesToRadians(float Degrees);
+Vec2 GetDirectionFromYaw(float Yaw);
 Vec2 MoveTowards(Vec2 current, Vec2 target, float speed, float deltaTime);
 EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition);
 

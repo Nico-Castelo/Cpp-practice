@@ -101,6 +101,18 @@ float RadiansToDegrees(float Radians)
     return Radians * 180.0f / std::numbers::pi_v<float>;
 }
 
+float DegreesToRadians(float Degrees)
+{
+    return Degrees * std::numbers::pi_v<float> / 180.0f;
+}
+
+Vec2 GetDirectionFromYaw(float Yaw)
+{
+    const float YawRadians = DegreesToRadians(Yaw);
+    
+    return { std::cos(YawRadians), std::sin(YawRadians) };
+}
+
 // Acerca current a target un paso de speed * deltaTime, sin pasarse
 Vec2 MoveTowards(Vec2 current, Vec2 target, float speed, float deltaTime)
 {

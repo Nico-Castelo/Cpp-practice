@@ -206,10 +206,25 @@ void TestRotateTowards()
     std::cout << "5. 184 -> -175  = " << RotateTowards(184.0f, -175.0f, Speed, DeltaTime) << " (expected -175: next frame lands on the target)\n";
 }
 
+void TestGetDirectionFromYaw()
+{
+    const Vec2 Ahead = GetDirectionFromYaw(0.0f);
+    const Vec2 Right = GetDirectionFromYaw(90.0f);
+    const Vec2 Behind = GetDirectionFromYaw(180.0f);
+    const Vec2 Left = GetDirectionFromYaw(-90.0f);
+    const Vec2 Diagonal = GetDirectionFromYaw(45.0f);
+
+    std::cout << "1. Yaw 0    = (" << Ahead.x << ", " << Ahead.y << ") (expected (1, 0): ahead)\n";
+    std::cout << "2. Yaw 90   = (" << Right.x << ", " << Right.y << ") (expected (0, 1): right)\n";
+    std::cout << "3. Yaw 180  = (" << Behind.x << ", " << Behind.y << ") (expected (-1, 0): behind)\n";
+    std::cout << "4. Yaw -90  = (" << Left.x << ", " << Left.y << ") (expected (0, -1): left)\n";
+    std::cout << "5. Yaw 45   = (" << Diagonal.x << ", " << Diagonal.y << ") (expected (0.71, 0.71): ahead and to the right)\n";
+    std::cout << "6. Yaw 37 there and back = " << GetLookAtYaw({0.0f, 0.0f}, GetDirectionFromYaw(37.0f)) << " (expected 37)\n";
+}
+
 int main()
 {
-    TestGetYawDelta();
-    TestRotateTowards();
+    TestGetDirectionFromYaw();
     
     return 0;
 }
