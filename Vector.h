@@ -42,6 +42,7 @@ Vec2 MoveTowards(Vec2 current, Vec2 target, float speed, float deltaTime);
 float RadiansToDegrees(float Radians);
 float DegreesToRadians(float Degrees);
 Vec2 GetDirectionFromYaw(float Yaw);
+Vec2 GetPointInFrontOf(Vec2 Origin, float Yaw, float Distance);
 float GetLookAtYaw(Vec2 Origin, Vec2 Target);
 float NormalizeYaw(float Yaw);
 float GetYawDelta(float CurrentYaw, float TargetYaw);

@@ -222,9 +222,21 @@ void TestGetDirectionFromYaw()
     std::cout << "6. Yaw 37 there and back = " << GetLookAtYaw({0.0f, 0.0f}, GetDirectionFromYaw(37.0f)) << " (expected 37)\n";
 }
 
+void TestGetPointInFrontOf()
+{
+    const Vec2 First = GetPointInFrontOf({1.0f, 1.0f}, 90.0f, 2.0f);
+    const Vec2 Second = GetPointInFrontOf({4.0f, 2.0f}, 180.0f, 3.0f);
+    const Vec2 Third = GetPointInFrontOf({0.0f, 0.0f}, 45.0f, 2.0f);
+
+    std::cout << "1. (1, 1) yaw 90, 2 ahead   = (" << First.x << ", " << First.y << ") (expected (1, 3))\n";
+    std::cout << "2. (4, 2) yaw 180, 3 ahead  = (" << Second.x << ", " << Second.y << ") (expected (1, 2))\n";
+    std::cout << "3. (0, 0) yaw 45, 2 ahead   = (" << Third.x << ", " << Third.y << ") (expected (1.41, 1.41))\n";
+}
+
 int main()
 {
     TestGetDirectionFromYaw();
+    TestGetPointInFrontOf();
     
     return 0;
 }

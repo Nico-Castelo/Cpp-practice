@@ -143,6 +143,11 @@ Vec2 GetDirectionFromYaw(float Yaw)
     return { std::cos(YawRadians), std::sin(YawRadians) };
 }
 
+Vec2 GetPointInFrontOf(Vec2 Origin, float Yaw, float Distance)
+{
+    return Origin + GetDirectionFromYaw(Yaw) * Distance;
+}
+
 float GetLookAtYaw(Vec2 Origin, Vec2 Target)
 {
     Vec2 Direction = GetVector(Origin, Target);
