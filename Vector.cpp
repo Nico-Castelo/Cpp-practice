@@ -83,6 +83,16 @@ Vec2 ClampLength(Vec2 v, float maxLength)
     return v * scale;
 }
 
+float Dot(Vec2 A, Vec2 B)
+{
+    return A.x * B.x + A.y * B.y;
+}
+
+float Cross(Vec2 A, Vec2 B)
+{
+    return A.x * B.y - A.y * B.x;
+}
+
 // ---------- Herramientas ----------
 
 float Dist(Vec2 a, Vec2 b)
@@ -94,23 +104,6 @@ float Dist(Vec2 a, Vec2 b)
 float DistSquared(Vec2 a, Vec2 b)
 {
     return LengthSquared(GetVector(a, b));
-}
-
-float RadiansToDegrees(float Radians)
-{
-    return Radians * 180.0f / std::numbers::pi_v<float>;
-}
-
-float DegreesToRadians(float Degrees)
-{
-    return Degrees * std::numbers::pi_v<float> / 180.0f;
-}
-
-Vec2 GetDirectionFromYaw(float Yaw)
-{
-    const float YawRadians = DegreesToRadians(Yaw);
-    
-    return { std::cos(YawRadians), std::sin(YawRadians) };
 }
 
 // Acerca current a target un paso de speed * deltaTime, sin pasarse
@@ -131,18 +124,71 @@ Vec2 MoveTowards(Vec2 current, Vec2 target, float speed, float deltaTime)
     return current + vector * scale;
 }
 
-EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition)
+// ---------- Ángulos ----------
+
+float RadiansToDegrees(float Radians)
 {
-    constexpr float FrontBackMinDot = 0.71f;
+    return Radians * 180.0f / std::numbers::pi_v<float>;
+}
+
+float DegreesToRadians(float Degrees)
+{
+    return Degrees * std::numbers::pi_v<float> / 180.0f;
+}
+
+Vec2 GetDirectionFromYaw(float Yaw)
+{
+    const float YawRadians = DegreesToRadians(Yaw);
     
-    const Vec2 DirectionToAttacker = Normalize(GetVector(DefenderPosition, AttackerPosition));
+    return { std::cos(YawRadians), std::sin(YawRadians) };
+}
+
+float GetLookAtYaw(Vec2 Origin, Vec2 Target)
+{
+    Vec2 Direction = GetVector(Origin, Target);
     
-    const float DotProduct = Dot(DirectionToAttacker, DefenderForward);
+    const float YawRadians = std::atan2(Direction.y, Direction.x);
+
+    return RadiansToDegrees(YawRadians);
+}
+
+float NormalizeYaw(float Yaw)
+{
+    if (Yaw > 180.0f)
+    {
+        Yaw -= 360.0f;
+    } 
+    else if (Yaw < -180.0f)
+    {
+        Yaw += 360.0f;
+    }
     
-    if (DotProduct >= FrontBackMinDot) return EHitDirection::Front;
-    if (DotProduct <= -FrontBackMinDot) return EHitDirection::Back;
+    return Yaw;
+}
+
+float GetYawDelta(float CurrentYaw, float TargetYaw)
+{
+    float DeltaYaw = TargetYaw - CurrentYaw;
     
-    return IsOnRightSide(DefenderPosition, DefenderForward, AttackerPosition) ? EHitDirection::Right : EHitDirection::Left;
+    float NormalizedYaw = NormalizeYaw(DeltaYaw);
+    
+    return NormalizedYaw;
+}
+
+float RotateTowards(float CurrentYaw, float TargetYaw, float Speed, float DeltaTime)
+{
+    const float MaxStepPerFrame = Speed * DeltaTime;
+    
+    const float DeltaYaw = GetYawDelta(CurrentYaw, TargetYaw);
+    
+    if (std::abs(DeltaYaw) <= MaxStepPerFrame)
+    {
+        return TargetYaw;
+    }
+    
+    const float Step = DeltaYaw > 0.0f ? MaxStepPerFrame : -MaxStepPerFrame;
+
+    return NormalizeYaw(CurrentYaw + Step);
 }
 
 // ---------- Mecánicas ----------
@@ -173,7 +219,51 @@ bool IsOnRightSide(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition)
     return Cross(ViewerForward, DirectionToTarget) > 0.0f;
 }
 
-// 1D
+EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition)
+{
+    constexpr float FrontBackMinDot = 0.71f;
+    
+    const Vec2 DirectionToAttacker = Normalize(GetVector(DefenderPosition, AttackerPosition));
+    
+    const float DotProduct = Dot(DirectionToAttacker, DefenderForward);
+    
+    if (DotProduct >= FrontBackMinDot) return EHitDirection::Front;
+    if (DotProduct <= -FrontBackMinDot) return EHitDirection::Back;
+    
+    return IsOnRightSide(DefenderPosition, DefenderForward, AttackerPosition) ? EHitDirection::Right : EHitDirection::Left;
+}
+
+// ---------- Interpolación ----------
+
+float Lerp(float a, float b, float t)
+{
+    return a + (b - a) * t;
+}
+
+Vec2 Lerp2D(Vec2 a, Vec2 b, float t)
+{
+    return a + (b - a) * t;
+}
+
+float InterpTo(float current, float target, float speed, float deltaTime)
+{
+    float t = speed * deltaTime;
+    
+    t = std::clamp(t, 0.0f, 1.0f);
+    
+    return Lerp(current, target, t);
+}
+
+Vec2 InterpTo2D(Vec2 current, Vec2 target, float speed, float deltaTime)
+{
+    float t = speed * deltaTime;
+    
+    t = std::clamp(t, 0.0f, 1.0f);
+    
+    return Lerp2D(current, target, t);
+}
+
+// ---------- Movimiento 1D ----------
 
 float Accelerate(float velocity, float direction, float acceleration, float maxSpeed, float deltaTime)
 {
@@ -207,7 +297,21 @@ float UpdateVelocity(float velocity, float direction, float deltaTime)
     return ApplyFriction(velocity, friction, deltaTime);
 }
 
-// 2D
+bool IsOnGround(float positionY, float groundY)
+{
+    return positionY >= groundY;
+}
+
+void ClampToGround(float& positionY, float& velocityY, float groundY)
+{
+    if (IsOnGround(positionY, groundY))
+    {
+        positionY = groundY;
+        velocityY = 0.0f;
+    }
+}
+
+// ---------- Movimiento 2D ----------
 
 Vec2 Accelerate2D(Vec2 velocity, Vec2 input, float acceleration, float maxSpeed, float deltaTime)
 {
@@ -237,104 +341,4 @@ Vec2 UpdateVelocity2D(Vec2 velocity, Vec2 input, float deltaTime)
     }
 
     return ApplyFriction2D(velocity, friction, deltaTime);
-}
-
-float Lerp(float a, float b, float t)
-{
-    return a + (b - a) * t;
-}
-
-Vec2 Lerp2D(Vec2 a, Vec2 b, float t)
-{
-    return a + (b - a) * t;
-}
-
-float InterpTo(float current, float target, float speed, float deltaTime)
-{
-    float t = speed * deltaTime;
-    
-    t = std::clamp(t, 0.0f, 1.0f);
-    
-    return Lerp(current, target, t);
-}
-
-Vec2 InterpTo2D(Vec2 current, Vec2 target, float speed, float deltaTime)
-{
-    float t = speed * deltaTime;
-    
-    t = std::clamp(t, 0.0f, 1.0f);
-    
-    return Lerp2D(current, target, t);
-}
-
-bool IsOnGround(float positionY, float groundY)
-{
-    return positionY >= groundY;
-}
-
-void ClampToGround(float& positionY, float& velocityY, float groundY)
-{
-    if (IsOnGround(positionY, groundY))
-    {
-        positionY = groundY;
-        velocityY = 0.0f;
-    }
-}
-
-float Dot(Vec2 A, Vec2 B)
-{
-    return A.x * B.x + A.y * B.y;
-}
-
-float Cross(Vec2 A, Vec2 B)
-{
-    return A.x * B.y - A.y * B.x;
-}
-
-float GetLookAtYaw(Vec2 Origin, Vec2 Target)
-{
-    Vec2 Direction = GetVector(Origin, Target);
-    
-    const float YawRadians = std::atan2(Direction.y, Direction.x);
-
-    return RadiansToDegrees(YawRadians);
-}
-
-float GetYawDelta(float CurrentYaw, float TargetYaw)
-{
-    float DeltaYaw = TargetYaw - CurrentYaw;
-    
-    float NormalizedYaw = NormalizeYaw(DeltaYaw);
-    
-    return NormalizedYaw;
-}
-
-float RotateTowards(float CurrentYaw, float TargetYaw, float Speed, float DeltaTime)
-{
-    const float MaxStepPerFrame = Speed * DeltaTime;
-    
-    const float DeltaYaw = GetYawDelta(CurrentYaw, TargetYaw);
-    
-    if (std::abs(DeltaYaw) <= MaxStepPerFrame)
-    {
-        return TargetYaw;
-    }
-    
-    const float Step = DeltaYaw > 0.0f ? MaxStepPerFrame : -MaxStepPerFrame;
-
-    return NormalizeYaw(CurrentYaw + Step);
-}
-
-float NormalizeYaw(float Yaw)
-{
-    if (Yaw > 180.0f)
-    {
-        Yaw -= 360.0f;
-    } 
-    else if (Yaw < -180.0f)
-    {
-        Yaw += 360.0f;
-    }
-    
-    return Yaw;
 }
