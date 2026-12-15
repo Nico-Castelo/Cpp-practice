@@ -258,9 +258,19 @@ void TestGetNextState()
     std::cout << "7. Attack, no target, 50  = " << ToString(Brain.GetNextState(EEnemyState::Attack, false, 50.0f)) << " (expected Idle)\n";
 }
 
+void TestAreCirclesOverlapping()
+{
+    std::cout << std::boolalpha;
+    std::cout << "1. A (0,0) r2, B (3,4) r1       = " << AreCirclesOverlapping({0.0f, 0.0f}, 2.0f, {3.0f, 4.0f}, 1.0f) << " (expected false: distance 5, radii 3)\n";
+    std::cout << "2. A (1,1) r2, B (4,5) r3       = " << AreCirclesOverlapping({1.0f, 1.0f}, 2.0f, {4.0f, 5.0f}, 3.0f) << " (expected true: distance 5, radii 5, touching at one point)\n";
+    std::cout << "3. A (0,0) r2, B (2.5,0) r1     = " << AreCirclesOverlapping({0.0f, 0.0f}, 2.0f, {2.5f, 0.0f}, 1.0f) << " (expected true: distance 2.5, radii 3)\n";
+    std::cout << "4. A (0,0) r2, B (0,0) r1       = " << AreCirclesOverlapping({0.0f, 0.0f}, 2.0f, {0.0f, 0.0f}, 1.0f) << " (expected true: same center)\n";
+    std::cout << "5. A (0,0) r0.2, B (0.5,0) r0.2 = " << AreCirclesOverlapping({0.0f, 0.0f}, 0.2f, {0.5f, 0.0f}, 0.2f) << " (expected false: distance 0.5, radii 0.4)\n";
+}
+
 int main()
 {
-    TestGetNextState();
+    TestAreCirclesOverlapping();
     
     return 0;
 }

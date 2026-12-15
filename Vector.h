@@ -54,6 +54,7 @@ bool IsInViewCone(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition, 
 bool CanBlock(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition);
 bool IsOnRightSide(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition);
 EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition);
+bool AreCirclesOverlapping(Vec2 CenterA, float RadiusA, Vec2 CenterB, float RadiusB);
 
 // ---------- Interpolación ----------
 float Lerp(float a, float b, float t);

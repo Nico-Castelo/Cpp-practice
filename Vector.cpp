@@ -238,6 +238,11 @@ EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 
     return IsOnRightSide(DefenderPosition, DefenderForward, AttackerPosition) ? EHitDirection::Right : EHitDirection::Left;
 }
 
+bool AreCirclesOverlapping(Vec2 CenterA, float RadiusA, Vec2 CenterB, float RadiusB)
+{
+    return DistSquared(CenterA, CenterB) <= (RadiusA + RadiusB) * (RadiusA + RadiusB);
+}
+
 // ---------- Interpolación ----------
 
 float Lerp(float a, float b, float t)
