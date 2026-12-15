@@ -240,7 +240,16 @@ EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 
 
 bool AreCirclesOverlapping(Vec2 CenterA, float RadiusA, Vec2 CenterB, float RadiusB)
 {
-    return DistSquared(CenterA, CenterB) <= (RadiusA + RadiusB) * (RadiusA + RadiusB);
+    const float RadiiSum = RadiusA + RadiusB;
+    return DistSquared(CenterA, CenterB) <= RadiiSum * RadiiSum;
+}
+
+bool AreBoxesOverlapping(Box BoxA, Box BoxB)
+{
+    bool OverlapX = BoxB.Min.x <= BoxA.Max.x && BoxA.Min.x <= BoxB.Max.x;
+    bool OverlapY = BoxB.Min.y <= BoxA.Max.y && BoxA.Min.y <= BoxB.Max.y;
+    
+    return OverlapX && OverlapY;
 }
 
 // ---------- Interpolación ----------

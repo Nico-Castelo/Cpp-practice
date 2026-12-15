@@ -268,9 +268,22 @@ void TestAreCirclesOverlapping()
     std::cout << "5. A (0,0) r0.2, B (0.5,0) r0.2 = " << AreCirclesOverlapping({0.0f, 0.0f}, 0.2f, {0.5f, 0.0f}, 0.2f) << " (expected false: distance 0.5, radii 0.4)\n";
 }
 
+void TestAreBoxesOverlapping()
+{
+    const Box A = {{0.0f, 0.0f}, {4.0f, 2.0f}};
+
+    std::cout << std::boolalpha;
+    std::cout << "1. B (3,5)-(6,7)     = " << AreBoxesOverlapping(A, {{3.0f, 5.0f}, {6.0f, 7.0f}}) << " (expected false: overlap in X, gap in Y)\n";
+    std::cout << "2. B (3,1)-(6,3)     = " << AreBoxesOverlapping(A, {{3.0f, 1.0f}, {6.0f, 3.0f}}) << " (expected true: overlap in both)\n";
+    std::cout << "3. B (5,1)-(6,3)     = " << AreBoxesOverlapping(A, {{5.0f, 1.0f}, {6.0f, 3.0f}}) << " (expected false: gap in X, overlap in Y)\n";
+    std::cout << "4. B (-6,0)-(-4,2)   = " << AreBoxesOverlapping(A, {{-6.0f, 0.0f}, {-4.0f, 2.0f}}) << " (expected false: B entirely to the left)\n";
+    std::cout << "5. B (4,2)-(6,3)     = " << AreBoxesOverlapping(A, {{4.0f, 2.0f}, {6.0f, 3.0f}}) << " (expected true: touching at one corner)\n";
+    std::cout << "6. B (1,0.5)-(2,1)   = " << AreBoxesOverlapping(A, {{1.0f, 0.5f}, {2.0f, 1.0f}}) << " (expected true: B inside A)\n";
+}
+
 int main()
 {
-    TestAreCirclesOverlapping();
+    TestAreBoxesOverlapping();
     
     return 0;
 }

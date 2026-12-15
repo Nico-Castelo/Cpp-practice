@@ -6,6 +6,12 @@ struct Vec2
     float y;
 };
 
+struct Box
+{
+    Vec2 Min;
+    Vec2 Max;
+};
+
 constexpr float SmallNumber = 1.e-8f;
 
 enum class EHitDirection
@@ -55,6 +61,7 @@ bool CanBlock(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition
 bool IsOnRightSide(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition);
 EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition);
 bool AreCirclesOverlapping(Vec2 CenterA, float RadiusA, Vec2 CenterB, float RadiusB);
+bool AreBoxesOverlapping(Box BoxA, Box BoxB);
 
 // ---------- Interpolación ----------
 float Lerp(float a, float b, float t);
