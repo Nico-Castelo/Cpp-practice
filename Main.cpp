@@ -5,6 +5,7 @@
 
 #include "Vector.h"
 #include "DashCharges.h"
+#include "EnemyState.h"
 
 struct Player
 {
@@ -233,10 +234,33 @@ void TestGetPointInFrontOf()
     std::cout << "3. (0, 0) yaw 45, 2 ahead   = (" << Third.x << ", " << Third.y << ") (expected (1.41, 1.41))\n";
 }
 
+const char* ToString(EEnemyState State)
+{
+    switch (State)
+    {
+    case EEnemyState::Idle: return "Idle";
+    case EEnemyState::Chase: return "Chase";
+    case EEnemyState::Attack: return "Attack";
+    default: return "Unknown";
+    }
+}
+
+void TestGetNextState()
+{
+    EnemyState Brain;
+
+    std::cout << "1. Idle,   no target, 100 = " << ToString(Brain.GetNextState(EEnemyState::Idle, false, 100.0f)) << " (expected Idle)\n";
+    std::cout << "2. Idle,   target,    500 = " << ToString(Brain.GetNextState(EEnemyState::Idle, true, 500.0f)) << " (expected Chase)\n";
+    std::cout << "3. Chase,  target,    150 = " << ToString(Brain.GetNextState(EEnemyState::Chase, true, 150.0f)) << " (expected Attack)\n";
+    std::cout << "4. Chase,  target,    180 = " << ToString(Brain.GetNextState(EEnemyState::Chase, true, 180.0f)) << " (expected Chase)\n";
+    std::cout << "5. Attack, target,    180 = " << ToString(Brain.GetNextState(EEnemyState::Attack, true, 180.0f)) << " (expected Attack)\n";
+    std::cout << "6. Attack, target,    201 = " << ToString(Brain.GetNextState(EEnemyState::Attack, true, 201.0f)) << " (expected Chase)\n";
+    std::cout << "7. Attack, no target, 50  = " << ToString(Brain.GetNextState(EEnemyState::Attack, false, 50.0f)) << " (expected Idle)\n";
+}
+
 int main()
 {
-    TestGetDirectionFromYaw();
-    TestGetPointInFrontOf();
+    TestGetNextState();
     
     return 0;
 }
