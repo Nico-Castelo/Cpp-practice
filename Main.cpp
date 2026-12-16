@@ -281,9 +281,31 @@ void TestAreBoxesOverlapping()
     std::cout << "6. B (1,0.5)-(2,1)   = " << AreBoxesOverlapping(A, {{1.0f, 0.5f}, {2.0f, 1.0f}}) << " (expected true: B inside A)\n";
 }
 
+void TestWorldToLocal()
+{
+    const Vec2 Origin = {10.0f, 0.0f};
+    const Vec2 Forward = {0.0f, 1.0f};
+    const Vec2 Right = {-1.0f, 0.0f};
+
+    const Vec2 Targets[] = {{8.0f, 3.0f}, {11.0f, -2.0f}, {9.0f, 0.0f}, {10.0f, 0.0f}};
+    const char* Expected[] = {
+        "(3, 2): 3 in front, 2 to the right",
+        "(-2, -1): 2 behind, 1 to the left",
+        "(0, 1): right beside, 1 to the right",
+        "(0, 0): same position",
+    };
+
+    for (int i = 0; i < 4; i++)
+    {
+        const Vec2 Local = WorldToLocal(Origin, Forward, Right, Targets[i]);
+        std::cout << i + 1 << ". Target (" << Targets[i].x << ", " << Targets[i].y << ") = ("
+                  << Local.x << ", " << Local.y << ")  expected " << Expected[i] << "\n";
+    }
+}
+
 int main()
 {
-    TestAreBoxesOverlapping();
+    TestWorldToLocal();
     
     return 0;
 }

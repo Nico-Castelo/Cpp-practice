@@ -57,6 +57,7 @@ float RotateTowards(float CurrentYaw, float TargetYaw, float Speed, float DeltaT
 // ---------- Mecánicas ----------
 bool IsOnSight(Vec2 enemyPos, Vec2 playerPos, float detectionRadius);
 bool IsInViewCone(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition, float MinDot);
+Vec2 WorldToLocal(Vec2 Origin, Vec2 Forward, Vec2 Right, Vec2 Target);
 bool CanBlock(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition);
 bool IsOnRightSide(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition);
 EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition);

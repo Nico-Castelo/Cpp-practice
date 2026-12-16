@@ -210,6 +210,17 @@ bool IsInViewCone(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition, 
     return Dot(DirectionToTarget, ViewerForward) >= MinDot;
 }
 
+Vec2 WorldToLocal(Vec2 Origin, Vec2 Forward, Vec2 Right, Vec2 Target)
+{
+    Vec2 ToTarget = Target - Origin;
+    
+    float ForwardDot = Dot(ToTarget, Forward);
+    
+    float RightDot = Dot(ToTarget, Right);
+    
+    return Vec2{ForwardDot, RightDot};
+}
+
 bool CanBlock(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition)
 {
     constexpr float BlockMinDot = 0.2f;
