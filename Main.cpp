@@ -7,6 +7,7 @@
 #include "DashCharges.h"
 #include "EnemyState.h"
 #include "Inventory.h"
+#include "ActionSystem/Action.h"
 
 struct Player
 {
@@ -321,9 +322,23 @@ void TestInventoryCopy()
     std::cout << "5. End of scope: the three Katanas die\n";
 }
 
+void TestAction()
+{
+    std::cout << std::boolalpha;
+    Action Sprint("Sprint");
+
+    std::cout << "1. TryStart = " << Sprint.TryStart() << " (expected true)\n";
+    std::cout << "2. TryStart = " << Sprint.TryStart() << " (expected false: already running)\n";
+    std::cout << "3. IsRunning = " << Sprint.IsRunning() << " (expected true)\n";
+    Sprint.Stop();
+    std::cout << "4. IsRunning = " << Sprint.IsRunning() << " (expected false)\n";
+    Sprint.Stop();
+    std::cout << "5. Stop again: nothing printed above (already stopped)\n";
+}
+
 int main()
 {
-    TestInventoryCopy();
+    TestAction();
     
     return 0;
 }

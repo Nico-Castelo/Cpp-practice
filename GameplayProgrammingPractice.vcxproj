@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="ActionSystem\Action.cpp" />
     <ClCompile Include="Cooldown.cpp" />
     <ClCompile Include="DashCharges.cpp" />
     <ClCompile Include="EnemyState.cpp" />
@@ -28,6 +29,7 @@
     <ClCompile Include="Weapon.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ActionSystem\Action.h" />
     <ClInclude Include="Cooldown.h" />
     <ClInclude Include="DashCharges.h" />
     <ClInclude Include="EnemyState.h" />
