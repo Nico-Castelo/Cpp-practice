@@ -6,6 +6,7 @@
 #include "Vector.h"
 #include "DashCharges.h"
 #include "EnemyState.h"
+#include "Inventory.h"
 
 struct Player
 {
@@ -303,9 +304,26 @@ void TestWorldToLocal()
     }
 }
 
+void TestInventoryCopy()
+{
+    std::cout << "1. Create A with a Katana\n";
+    Inventory A("Katana");
+
+    std::cout << "2. Copy constructor: Inventory B = A\n";
+    Inventory B = A;
+
+    std::cout << "3. Create C with a Nodachi\n";
+    Inventory C("Nodachi");
+
+    std::cout << "4. Copy assignment: C = A (C's Nodachi should die here)\n";
+    C = A;
+
+    std::cout << "5. End of scope: the three Katanas die\n";
+}
+
 int main()
 {
-    TestWorldToLocal();
+    TestInventoryCopy();
     
     return 0;
 }
