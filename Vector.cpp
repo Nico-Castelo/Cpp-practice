@@ -263,6 +263,15 @@ bool AreBoxesOverlapping(Box BoxA, Box BoxB)
     return OverlapX && OverlapY;
 }
 
+Vec2 Reflect(Vec2 Velocity, Vec2 WallNormal)
+{
+    const float IntoWallAmount = Dot(Velocity, WallNormal);
+    
+    const Vec2 VelocityIntoWall = WallNormal * IntoWallAmount;
+    
+    return Velocity - VelocityIntoWall * 2.0f;
+}
+
 // ---------- Interpolación ----------
 
 float Lerp(float a, float b, float t)

@@ -63,6 +63,7 @@ bool IsOnRightSide(Vec2 ViewerPosition, Vec2 ViewerForward, Vec2 TargetPosition)
 EHitDirection GetHitDirection(Vec2 DefenderPosition, Vec2 DefenderForward, Vec2 AttackerPosition);
 bool AreCirclesOverlapping(Vec2 CenterA, float RadiusA, Vec2 CenterB, float RadiusB);
 bool AreBoxesOverlapping(Box BoxA, Box BoxB);
+Vec2 Reflect(Vec2 Velocity, Vec2 WallNormal);
 
 // ---------- Interpolación ----------
 float Lerp(float a, float b, float t);

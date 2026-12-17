@@ -336,9 +336,31 @@ void TestAction()
     std::cout << "5. Stop again: nothing printed above (already stopped)\n";
 }
 
+void TestReflect()
+{
+    const Vec2 Cases[][2] = {
+        {{3.0f, -2.0f}, {0.0f, 1.0f}},
+        {{3.0f, -2.0f}, {-1.0f, 0.0f}},
+        {{0.0f, -5.0f}, {0.0f, 1.0f}},
+        {{3.0f, 0.0f}, {0.0f, 1.0f}},
+    };
+    const char* Expected[] = {
+        "(3, 2): floor, bounces up",
+        "(-3, -2): wall on the right, bounces left",
+        "(0, 5): falls straight down, comes straight back up",
+        "(3, 0): moves along the floor, nothing changes",
+    };
+
+    for (int i = 0; i < 4; i++)
+    {
+        const Vec2 Result = Reflect(Cases[i][0], Cases[i][1]);
+        std::cout << i + 1 << ". (" << Result.x << ", " << Result.y << ")  expected " << Expected[i] << "\n";
+    }
+}
+
 int main()
 {
-    TestAction();
+    TestReflect();
     
     return 0;
 }
