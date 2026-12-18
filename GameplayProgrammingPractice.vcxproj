@@ -26,6 +26,7 @@
     <ClCompile Include="Cooldown.cpp" />
     <ClCompile Include="DashCharges.cpp" />
     <ClCompile Include="EnemyState.cpp" />
+    <ClCompile Include="InputBuffer.cpp" />
     <ClCompile Include="Inventory.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Vector.cpp" />
@@ -39,6 +40,7 @@
     <ClInclude Include="Cooldown.h" />
     <ClInclude Include="DashCharges.h" />
     <ClInclude Include="EnemyState.h" />
+    <ClInclude Include="InputBuffer.h" />
     <ClInclude Include="Inventory.h" />
     <ClInclude Include="Vector.h" />
     <ClInclude Include="Weapon.h" />
