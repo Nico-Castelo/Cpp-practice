@@ -19,7 +19,10 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AbilityCooldown.cpp" />
     <ClCompile Include="ActionSystem\Action.cpp" />
+    <ClCompile Include="ActionSystem\FBladeCombo.cpp" />
+    <ClCompile Include="ActionSystem\FBladePosture.cpp" />
     <ClCompile Include="Cooldown.cpp" />
     <ClCompile Include="DashCharges.cpp" />
     <ClCompile Include="EnemyState.cpp" />
@@ -29,7 +32,10 @@
     <ClCompile Include="Weapon.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AbilityCooldown.h" />
     <ClInclude Include="ActionSystem\Action.h" />
+    <ClInclude Include="ActionSystem\FBladeCombo.h" />
+    <ClInclude Include="ActionSystem\FBladePosture.h" />
     <ClInclude Include="Cooldown.h" />
     <ClInclude Include="DashCharges.h" />
     <ClInclude Include="EnemyState.h" />
