@@ -8,6 +8,7 @@
 #include "EnemyState.h"
 #include "Inventory.h"
 #include "ActionSystem/Action.h"
+#include "ActionSystem/ActionComponent.h"
 
 struct Player
 {
@@ -358,9 +359,32 @@ void TestReflect()
     }
 }
 
+void TestActionComponent()
+{
+    std::cout << std::boolalpha;
+    ActionComponent Component;
+    Component.AddAction("Sprint");
+    Component.AddAction("Attack");
+
+    std::cout << "1. Start Sprint = " << Component.StartActionByName("Sprint") << " (expected true)\n";
+    std::cout << "2. Start Sprint = " << Component.StartActionByName("Sprint") << " (expected false: already running)\n";
+    std::cout << "3. Start Attack = " << Component.StartActionByName("Attack") << " (expected true: actions are independent)\n";
+    std::cout << "4. Start Fly = " << Component.StartActionByName("Fly") << " (expected false: does not exist)\n";
+
+    Component.StopActionByName("Sprint");
+    std::cout << "5. Start Sprint after Stop = " << Component.StartActionByName("Sprint") << " (expected true)\n";
+
+    const Action* Sprint = Component.GetAction("Sprint");
+    std::cout << "6. GetAction Sprint running = " << (Sprint != nullptr && Sprint->IsRunning()) << " (expected true)\n";
+    std::cout << "7. GetAction Fly is null = " << (Component.GetAction("Fly") == nullptr) << " (expected true)\n";
+
+    Component.StopActionByName("Fly");
+    std::cout << "8. Stop Fly: no crash, nothing printed above\n";
+}
+
 int main()
 {
-    TestReflect();
-    
+    TestActionComponent();
+
     return 0;
 }

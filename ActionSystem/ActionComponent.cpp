@@ -29,3 +29,9 @@ void ActionComponent::StopActionByName(const std::string& Name)
     
     It->second.Stop();
 }
+
+const Action* ActionComponent::GetAction(const std::string& Name) const
+{
+    auto It = Actions.find(Name);
+    return It != Actions.end() ? &It->second : nullptr;
+}

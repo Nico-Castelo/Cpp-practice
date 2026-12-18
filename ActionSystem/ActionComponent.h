@@ -14,6 +14,8 @@ public:
     
     void StopActionByName(const std::string& Name);
     
+    const Action* GetAction(const std::string& Name) const;
+    
 private:
     
     std::unordered_map<std::string, Action> Actions;
