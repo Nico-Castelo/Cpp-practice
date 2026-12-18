@@ -30,6 +30,7 @@
     <ClCompile Include="InputBuffer.cpp" />
     <ClCompile Include="Inventory.cpp" />
     <ClCompile Include="Main.cpp" />
+    <ClCompile Include="ProjectilePool.cpp" />
     <ClCompile Include="Vector.cpp" />
     <ClCompile Include="Weapon.cpp" />
   </ItemGroup>
@@ -44,6 +45,7 @@
     <ClInclude Include="EnemyState.h" />
     <ClInclude Include="InputBuffer.h" />
     <ClInclude Include="Inventory.h" />
+    <ClInclude Include="ProjectilePool.h" />
     <ClInclude Include="Vector.h" />
     <ClInclude Include="Weapon.h" />
   </ItemGroup>
