@@ -21,6 +21,7 @@
   <ItemGroup>
     <ClCompile Include="AbilityCooldown.cpp" />
     <ClCompile Include="ActionSystem\Action.cpp" />
+    <ClCompile Include="ActionSystem\ActionComponent.cpp" />
     <ClCompile Include="ActionSystem\FBladeCombo.cpp" />
     <ClCompile Include="ActionSystem\FBladePosture.cpp" />
     <ClCompile Include="Cooldown.cpp" />
@@ -35,6 +36,7 @@
   <ItemGroup>
     <ClInclude Include="AbilityCooldown.h" />
     <ClInclude Include="ActionSystem\Action.h" />
+    <ClInclude Include="ActionSystem\ActionComponent.h" />
     <ClInclude Include="ActionSystem\FBladeCombo.h" />
     <ClInclude Include="ActionSystem\FBladePosture.h" />
     <ClInclude Include="Cooldown.h" />
